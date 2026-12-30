@@ -1,0 +1,57 @@
+plugins {
+    id 'java'
+    id 'idea'
+    id 'eclipse'
+    id 'net.minecraftforge.gradle' version '[7.0.29,8.0)'
+}
+
+group = 'io.github.craftlabs'
+version = '1.0.0'
+base.archivesName = 'serveranticheat'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.21.10'
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'info'
+            mods {
+                serveranticheat {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {}
+        server { args '--nogui' }
+    }
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.21.10-60.1.18'
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': 'Server Anti-Cheat',
+            'Specification-Vendor': 'Craft Labs',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'Implementation-Vendor': 'Craft Labs'
+        ])
+    }
+}
+
+// Keep the normal Forge reobfuscation step in the build pipeline.
+jar.finalizedBy('reobfJar')
+
+ tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
