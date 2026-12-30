@@ -33,7 +33,8 @@ minecraft {
 repositories { mavenCentral() }
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.21.10-60.1.18'
+    implementation minecraft.dependency('net.minecraftforge:forge:1.21.10-60.1.18')
+}
 }
 
 jar {
