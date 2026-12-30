@@ -17,7 +17,7 @@ minecraft {
     mappings channel: 'official', version: '1.21.10'
     runs {
         configureEach {
-            workingDirectory project.file('run')
+            workingDir = project.file('run')
             property 'forge.logging.console.level', 'info'
             mods {
                 serveranticheat {
