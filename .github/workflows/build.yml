@@ -1,9 +1,33 @@
-Server-Anti-Cheat/
-├── .github/
-│   └── workflows/
-│       └── build.yml
-├── src/
-├── build.gradle
-├── gradle.properties
-├── settings.gradle
-└── README.md
+
+name: Build Server Anti-Cheat
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Grant execute permission
+        run: chmod +x gradlew
+
+      - name: Build
+        run: ./gradlew build --no-daemon
+
+      - name: Upload build files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Server-Anti-Cheat-build
+          path: build/libs/*.jar
