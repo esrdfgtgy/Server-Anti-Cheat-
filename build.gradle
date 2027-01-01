@@ -56,8 +56,7 @@ jar {
     }
 }
 
-// Keep the normal Forge reobfuscation step in the build pipeline.
-jar.finalizedBy('reobfJar')
+
 
  tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
